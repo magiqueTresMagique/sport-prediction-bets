@@ -201,8 +201,8 @@ export default function AdminTeamsPage() {
                   <option value="B">Group B</option>
                   <option value="C">Group C</option>
                   <option value="D">Group D</option>
-                  <option value="E">Group D</option>
-                  <option value="F">Group D</option>
+                  <option value="E">Group E</option>
+                  <option value="F">Group F</option>
                 </select>
               </div>
               
