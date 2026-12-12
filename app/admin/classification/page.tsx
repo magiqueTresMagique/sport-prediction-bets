@@ -11,7 +11,7 @@ import { Match } from '@/types';
 
 const GROUPS = ['A', 'B', 'C', 'D', 'E', 'F'] as const;
 const KNOCKOUT_PHASES: { key: Match['phase']; label: string }[] = [
-  { key: 'round of 16', label: 'Huitièmes de finale' },
+  { key: 'round16', label: 'Huitièmes de finale' },
   { key: 'quarter', label: 'Quarts de finale' },
   { key: 'semi', label: 'Demi-finales' },
   { key: 'final', label: 'Finale' },
