@@ -24,7 +24,7 @@ export default function AdminMatchesPage() {
     team2Id: '',
     date: '',
     phase: 'group' as Match['phase'],
-    group: '' as 'A' | 'B' | 'C' | 'D' | '',
+    group: '' as 'A' | 'B' | 'C' | 'D' | 'E' | 'F' |'',
   });
   
   useEffect(() => {
@@ -400,6 +400,8 @@ export default function AdminMatchesPage() {
                       <option value="B">Group B</option>
                       <option value="C">Group C</option>
                       <option value="D">Group D</option>
+                      <option value="E">Group E</option>
+                      <option value="F">Group F</option>
                     </select>
                   </div>
                 )}
