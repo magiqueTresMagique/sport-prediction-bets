@@ -32,7 +32,7 @@ export default function Home() {
     .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime())
     .slice(0, 5);
   
-  const groups = ['A', 'B', 'C', 'D'] as const;
+  const groups = ['A', 'B', 'C', 'D', 'E', 'F'] as const;
   
   return (
     <div className="min-h-screen">
