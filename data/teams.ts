@@ -27,12 +27,24 @@ export const teams: Team[] = [
   { id: 'team-14', name: 'Japan', group: 'D', flag: '🇯🇵', players: [] },
   { id: 'team-15', name: 'Morocco', group: 'D', flag: '🇲🇦', players: [] },
   { id: 'team-16', name: 'Senegal', group: 'D', flag: '🇸🇳', players: [] },
+
+  // Group E
+  { id: 'team-17', name: 'Colombia', group: 'E', flag: '🇨🇴', players: [] },
+  { id: 'team-18', name: 'South Korea', group: 'E', flag: '🇰🇷', players: [] },
+  { id: 'team-19', name: 'Denmark', group: 'E', flag: '🇩🇰', players: [] },
+  { id: 'team-20', name: 'United States', group: 'E', flag: '🇺🇸', players: [] },
+
+  // Group F
+  { id: 'team-21', name: 'Switzerland', group: 'F', flag: '🇨🇭', players: [] },
+  { id: 'team-22', name: 'Australia', group: 'F', flag: '🇦🇺', players: [] },
+  { id: 'team-23', name: 'Nigeria', group: 'F', flag: '🇳🇬', players: [] },
+  { id: 'team-24', name: 'Chile', group: 'F', flag: '🇨🇱', players: [] },
 ];
 
 export const getTeamById = (id: string): Team | undefined => {
   return teams.find(team => team.id === id);
 };
 
-export const getTeamsByGroup = (group: 'A' | 'B' | 'C' | 'D'): Team[] => {
+export const getTeamsByGroup = (group: 'A' | 'B' | 'C' | 'D'| 'E'| 'F'): Team[] => {
   return teams.filter(team => team.group === group);
 };
