@@ -23,7 +23,7 @@ export default function AdminTeamsPage() {
   const [formData, setFormData] = useState({
     name: '',
     logo: '',
-    group: '' as 'A' | 'B' | 'C' | 'D' | '',
+    group: '' as 'A' | 'B' | 'C' | 'D' | 'E' | 'F' |'',
     players: [] as Player[],
   });
   
@@ -201,6 +201,8 @@ export default function AdminTeamsPage() {
                   <option value="B">Group B</option>
                   <option value="C">Group C</option>
                   <option value="D">Group D</option>
+                  <option value="E">Group D</option>
+                  <option value="F">Group D</option>
                 </select>
               </div>
               
