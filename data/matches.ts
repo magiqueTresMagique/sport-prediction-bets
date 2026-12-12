@@ -115,6 +115,42 @@ export const matches: Match[] = [
     status: 'upcoming',
     phase: 'group',
   },
+
+  // Group Stage - Group E
+  {
+    id: 'match-13',
+    team1Id: 'team-17',
+    team2Id: 'team-18',
+    date: new Date(groupStageStart.getTime() + 12 * 24 * 60 * 60 * 1000).toISOString(),
+    status: 'upcoming',
+    phase: 'group',
+  },
+  {
+    id: 'match-14',
+    team1Id: 'team-19',
+    team2Id: 'team-20',
+    date: new Date(groupStageStart.getTime() + 13 * 24 * 60 * 60 * 1000).toISOString(),
+    status: 'upcoming',
+    phase: 'group',
+  },
+
+  // Group Stage - Group F
+  {
+    id: 'match-15',
+    team1Id: 'team-21',
+    team2Id: 'team-22',
+    date: new Date(groupStageStart.getTime() + 14 * 24 * 60 * 60 * 1000).toISOString(),
+    status: 'upcoming',
+    phase: 'group',
+  },
+  {
+    id: 'match-16',
+    team1Id: 'team-23',
+    team2Id: 'team-24',
+    date: new Date(groupStageStart.getTime() + 15 * 24 * 60 * 60 * 1000).toISOString(),
+    status: 'upcoming',
+    phase: 'group',
+  },
   
   // Knockout stages (future matches)
   {
