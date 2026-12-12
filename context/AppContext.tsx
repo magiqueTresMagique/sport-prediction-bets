@@ -16,7 +16,7 @@ interface AppContextType {
   loading: boolean;
   
   // Actions
-  updateStanding: (teamId: string, group: 'A' | 'B' | 'C' | 'D', data: { points?: number; goalsFor?: number; goalsAgainst?: number; matchesPlayed?: number }) => Promise<void>;
+  updateStanding: (teamId: string, group: 'A' | 'B' | 'C' | 'D' | 'E' | 'F', data: { points?: number; goalsFor?: number; goalsAgainst?: number; matchesPlayed?: number }) => Promise<void>;
   updateTeam: (teamId: string, updates: Partial<Team>) => Promise<void>;
   createTeam: (team: Omit<Team, 'id'>) => Promise<void>;
   deleteTeam: (teamId: string) => Promise<void>;
@@ -92,7 +92,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       const matchesData = await matchesRes.json();
       const usersData = await usersRes.json();
       const competitionData = await competitionRes.json();
-      const standingsData = standingsRes.ok ? await standingsRes.json() : { A: [], B: [], C: [], D: [] };
+      const standingsData = standingsRes.ok ? await standingsRes.json() : { A: [], B: [], C: [], D: [] , E: [], F: []};
 
       let predictionsData: Prediction[] = [];
       if (predictionsRes.ok) {
@@ -138,7 +138,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
   const updateStanding = useCallback(async (
     teamId: string,
-    group: 'A' | 'B' | 'C' | 'D',
+    group: 'A' | 'B' | 'C' | 'D' | 'E' | 'F',
     data: { points?: number; goalsFor?: number; goalsAgainst?: number; matchesPlayed?: number }
   ) => {
     const res = await fetch('/api/standings', {
