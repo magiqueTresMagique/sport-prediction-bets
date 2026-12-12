@@ -23,10 +23,10 @@ export default function AdminGroupsPage() {
     );
   }
   
-  const groups = ['A', 'B', 'C', 'D'] as const;
+  const groups = ['A', 'B', 'C', 'D', 'E', 'F'] as const;
   const unassignedTeams = teams.filter(t => !t.group);
   
-  const handleGroupChange = (teamId: string, group: 'A' | 'B' | 'C' | 'D' | null) => {
+  const handleGroupChange = (teamId: string, group: 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | null) => {
     updateTeam(teamId, { group });
   };
   
