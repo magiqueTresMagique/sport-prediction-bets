@@ -9,8 +9,9 @@ import Button from '@/components/ui/Button';
 import TeamLogo from '@/components/TeamLogo';
 import { Match } from '@/types';
 
-const GROUPS = ['A', 'B', 'C', 'D'] as const;
+const GROUPS = ['A', 'B', 'C', 'D', 'E', 'F'] as const;
 const KNOCKOUT_PHASES: { key: Match['phase']; label: string }[] = [
+  { key: 'round of 16', label: 'Huitièmes de finale' },
   { key: 'quarter', label: 'Quarts de finale' },
   { key: 'semi', label: 'Demi-finales' },
   { key: 'final', label: 'Finale' },
@@ -38,7 +39,7 @@ export default function AdminClassificationPage() {
     );
   }
 
-  const byGroup = standings || { A: [], B: [], C: [], D: [] };
+  const byGroup = standings || { A: [], B: [], C: [], D: [] , E: [], F: []};
 
   const handleSaveStanding = async () => {
     if (!editingRow) return;
@@ -52,7 +53,7 @@ export default function AdminClassificationPage() {
     await refreshData();
   };
 
-  const startEditStanding = (teamId: string, group: 'A' | 'B' | 'C' | 'D') => {
+  const startEditStanding = (teamId: string, group: 'A' | 'B' | 'C' | 'D' | 'E' | 'F' ) => {
     const row = byGroup[group]?.find((r) => r.teamId === teamId);
     setEditingRow({ teamId, group });
     setEditValues({
@@ -74,7 +75,7 @@ export default function AdminClassificationPage() {
     await refreshData();
   };
 
-  const knockoutMatches = matches.filter((m) => ['quarter', 'semi', 'final'].includes(m.phase));
+  const knockoutMatches = matches.filter((m) => ['round of 16', 'quarter', 'semi', 'final'].includes(m.phase));
 
   return (
     <div className="min-h-screen py-12 bg-bg-primary">
@@ -84,7 +85,7 @@ export default function AdminClassificationPage() {
             ← Back to Admin
           </Link>
           <h1 className="text-3xl font-semibold text-text-primary">Classification</h1>
-          <p className="text-text-secondary mt-1">Poules : points, buts, écarts. Éliminatoires : quarts, demis, finale.</p>
+          <p className="text-text-secondary mt-1">Poules : points, buts, écarts. Éliminatoires : huitièmes, quarts, demis, finale.</p>
         </div>
 
         {/* Sub-nav: Poules | Éliminatoires */}
