@@ -13,7 +13,7 @@ export const teams: Team[] = [
   // Group B
   { id: 'team-5', name: 'Germany', group: 'B', flag: '🇩🇪', players: [] },
   { id: 'team-6', name: 'Italy', group: 'B', flag: '🇮🇹', players: [] },
-  { id: 'team-7', name: 'England', group: 'B', flag: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', players: [] },
+  { id: 'team-7', name: 'England', group: 'B', flag: '🏴󠁧󠁢󠁥󠁮󠁧', players: [] },
   { id: 'team-8', name: 'Netherlands', group: 'B', flag: '🇳🇱', players: [] },
   
   // Group C
