@@ -14,7 +14,7 @@ export type Team = {
   id: string;
   name: string;
   logo?: string; // URL or emoji
-  group: 'A' | 'B' | 'C' | 'D' | null;
+  group: 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | null;
   players: Player[];
   flag?: string; // emoji flag for display
 };
@@ -32,7 +32,7 @@ export type Match = {
   date: string; // ISO date string
   status: MatchStatus;
   phase: MatchPhase;
-  group?: 'A' | 'B' | 'C' | 'D'; // only for group stage
+  group?: 'A' | 'B' | 'C' | 'D' | 'E' | 'F'; // only for group stage
   score1?: number; // final score for team1 (only when finished)
   score2?: number; // final score for team2 (only when finished)
   manOfTheMatch?: string; // player id (only when finished)
@@ -79,7 +79,7 @@ export type Competition = {
 
 export type GroupStanding = {
   teamId: string;
-  group: 'A' | 'B' | 'C' | 'D';
+  group: 'A' | 'B' | 'C' | 'D' | 'E' | 'F';
   points: number;
   goalsFor: number;
   goalsAgainst: number;
@@ -87,7 +87,7 @@ export type GroupStanding = {
   goalDiff: number; // goalsFor - goalsAgainst, computed
 };
 
-export type StandingsByGroup = Record<'A' | 'B' | 'C' | 'D', Array<{
+export type StandingsByGroup = Record<'A' | 'B' | 'C' | 'D' | 'E' | 'F', Array<{
   teamId: string;
   teamName: string;
   logo?: string;
