@@ -35,7 +35,7 @@ export async function GET() {
       goalsAgainst: number;
       matchesPlayed: number;
       goalDiff: number;
-    }>> = { A: [], B: [], C: [], D: [] };
+    }>> = { A: [], B: [], C: [], D: [], E: [], F: [] };
 
     result.rows.forEach((row: {
       teamId: string;
@@ -48,7 +48,7 @@ export async function GET() {
       goalsAgainst: number;
       matchesPlayed: number;
     }) => {
-      const group = row.group as 'A' | 'B' | 'C' | 'D';
+      const group = row.group as 'A' | 'B' | 'C' | 'D' | 'E' | 'F';
       if (byGroup[group]) {
         byGroup[group].push({
           teamId: row.teamId,
@@ -94,9 +94,9 @@ export async function PATCH(request: NextRequest) {
     const body = await request.json();
     const { teamId, group, points, goalsFor, goalsAgainst, matchesPlayed } = body;
 
-    if (!teamId || !group || !['A', 'B', 'C', 'D'].includes(group)) {
+    if (!teamId || !group || !['A', 'B', 'C', 'D', 'E', 'F'].includes(group)) {
       return NextResponse.json(
-        { error: 'teamId and group (A/B/C/D) are required' },
+        { error: 'teamId and group (A/B/C/D/E/F) are required' },
         { status: 400 }
       );
     }
