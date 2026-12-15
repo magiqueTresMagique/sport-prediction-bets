@@ -139,7 +139,7 @@ export default function BrowsePage() {
     return matchesSearch && matchesGroup;
   });
   
-  const groups = ['A', 'B', 'C', 'D'] as const;
+  const groups = ['A', 'B', 'C', 'D', 'E', 'F'] as const;
   
   return (
     <div className="min-h-screen py-6 sm:py-12 bg-bg-primary">
