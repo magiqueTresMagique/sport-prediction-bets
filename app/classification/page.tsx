@@ -7,8 +7,9 @@ import Card from '@/components/ui/Card';
 import TeamLogo from '@/components/TeamLogo';
 import { Match } from '@/types';
 
-const GROUPS = ['A', 'B', 'C', 'D'] as const;
+const GROUPS = ['A', 'B', 'C', 'D', 'E', 'F'] as const;
 const KNOCKOUT_PHASES: { key: Match['phase']; label: string }[] = [
+  { key: 'round16', label: 'Huitièmes de finale' },
   { key: 'quarter', label: 'Quarts de finale' },
   { key: 'semi', label: 'Demi-finales' },
   { key: 'final', label: 'Finale' },
@@ -18,8 +19,8 @@ export default function ClassificationPage() {
   const { teams, matches, standings } = useApp();
   const [activeSection, setActiveSection] = useState<'poules' | 'eliminatoires'>('poules');
 
-  const byGroup = standings || { A: [], B: [], C: [], D: [] };
-  const knockoutMatches = matches.filter((m) => ['quarter', 'semi', 'final'].includes(m.phase));
+  const byGroup = standings || { A: [], B: [], C: [], D: [], E: [], F: [] };
+  const knockoutMatches = matches.filter((m) => KNOCKOUT_PHASES.some((p) => p.key === m.phase));
 
   return (
     <div className="min-h-screen py-6 sm:py-12 bg-bg-primary">
