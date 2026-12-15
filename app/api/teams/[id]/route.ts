@@ -85,8 +85,8 @@ export async function PATCH(
        SET name = COALESCE($1, name),
            logo = COALESCE($2, logo),
            flag = COALESCE($3, flag),
-           "group" = $6
-       WHERE id = $7
+           "group" = $4
+       WHERE id = $5
        RETURNING id, name, logo, flag, "group"`,
       [name, logo, flag, group, params.id]
     );
