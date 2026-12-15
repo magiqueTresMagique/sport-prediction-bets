@@ -26,8 +26,12 @@ export default function AdminGroupsPage() {
   const groups = ['A', 'B', 'C', 'D', 'E', 'F'] as const;
   const unassignedTeams = teams.filter(t => !t.group);
   
-  const handleGroupChange = (teamId: string, group: 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | null) => {
-    updateTeam(teamId, { group });
+  const handleGroupChange = async (teamId: string, group: 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | null) => {
+    try {
+      await updateTeam(teamId, { group });
+    } catch (error) {
+      alert(error instanceof Error ? error.message : 'Erreur lors de l’affectation');
+    }
   };
   
   return (
