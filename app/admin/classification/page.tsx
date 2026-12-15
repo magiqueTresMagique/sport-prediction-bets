@@ -10,6 +10,7 @@ import TeamLogo from '@/components/TeamLogo';
 import { Match } from '@/types';
 
 const GROUPS = ['A', 'B', 'C', 'D', 'E', 'F'] as const;
+type Group = typeof GROUPS[number];
 const KNOCKOUT_PHASES: { key: Match['phase']; label: string }[] = [
   { key: 'round16', label: 'Huitièmes de finale' },
   { key: 'quarter', label: 'Quarts de finale' },
@@ -20,7 +21,7 @@ const KNOCKOUT_PHASES: { key: Match['phase']; label: string }[] = [
 export default function AdminClassificationPage() {
   const { teams, matches, standings, updateStanding, updateMatch, currentUser, refreshData } = useApp();
   const [activeSection, setActiveSection] = useState<'poules' | 'eliminatoires'>('poules');
-  const [editingRow, setEditingRow] = useState<{ teamId: string; group: 'A' | 'B' | 'C' | 'D' } | null>(null);
+  const [editingRow, setEditingRow] = useState<{ teamId: string; group: Group } | null>(null);
   const [editValues, setEditValues] = useState({ points: 0, goalsFor: 0, goalsAgainst: 0, matchesPlayed: 0 });
   const [editingScoreMatchId, setEditingScoreMatchId] = useState<string | null>(null);
   const [score1, setScore1] = useState('');
@@ -53,7 +54,7 @@ export default function AdminClassificationPage() {
     await refreshData();
   };
 
-  const startEditStanding = (teamId: string, group: 'A' | 'B' | 'C' | 'D' | 'E' | 'F' ) => {
+  const startEditStanding = (teamId: string, group: Group) => {
     const row = byGroup[group]?.find((r) => r.teamId === teamId);
     setEditingRow({ teamId, group });
     setEditValues({
@@ -75,7 +76,9 @@ export default function AdminClassificationPage() {
     await refreshData();
   };
 
-  const knockoutMatches = matches.filter((m) => ['round of 16', 'quarter', 'semi', 'final'].includes(m.phase));
+  const knockoutMatches = matches.filter((m) =>
+    KNOCKOUT_PHASES.some((p) => p.key === m.phase)
+  );
 
   return (
     <div className="min-h-screen py-12 bg-bg-primary">
